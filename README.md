@@ -10,7 +10,7 @@ classDef storage fill:#0072C6,stroke:#fff,stroke-width:2px,color:#fff;
 classDef compute fill:#FF3621,stroke:#fff,stroke-width:2px,color:#fff;
 classDef product fill:#107C10,stroke:#fff,stroke-width:2px,color:#fff;
 
-A[External APIs / CSVs<br/>ENTSO-E · SMHI · ECB · EIA (Gasradar.nl (TTF)) · SCB] -->|Python REST ingest/ · nightly 20:00| B
+A["External APIs / CSVs<br/>ENTSO-E · SMHI · ECB · EIA (Gasradar.nl (TTF)) · SCB"] -->|Python REST ingest/ · nightly 20:00| B
 B[(PostgreSQL 16: raw.*<br/>Verbatim JSON/XML/CSV)]:::storage -->|dbt: parsed, as-received, per-file replace| C
 C[bronze.*]:::compute -->|dbt: typed, cleaned, EUR→SEK, UTC/Local ts| D
 D[silver.*]:::compute -->|dbt: dims, fact_daily, drivers, gas, thermostat| E
