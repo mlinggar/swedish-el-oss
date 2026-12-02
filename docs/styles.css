@@ -7,13 +7,13 @@
   --ink: #0c1217;
   --muted: #566172;
   --line: #e2e7ee;
-  --accent: #ff5a25;
+  --accent: #46675d;
   --accent-deep: #46675d;
-  --accent-text: #b03a0e;
-  --accent-soft: rgba(255, 90, 37, 0.16);
+  --accent-text: #2f4a43;
+  --accent-soft: rgba(70, 103, 93, 0.16);
 
   /* data palette (consistent everywhere) */
-  --c-spot: #ff5a25;
+  --c-spot: #46675d;
   --c-tax: #3d6fa6;
   --c-grid: #4e8c7a;
   --c-vat: #b9c2ce;
@@ -323,7 +323,7 @@ footer li { padding: 3px 0; font-size: 14px; }
 .finder-row button {
   font-family: var(--f-display); font-weight: 600; font-size: 14px;
   padding: 11px 20px; border: 0; border-radius: 10px;
-  background: var(--ink); color: #fff; cursor: pointer;
+  background: var(--accent-deep); color: #fff; cursor: pointer;
   transition: transform 0.15s var(--ease), opacity 0.15s var(--ease);
 }
 .finder-row button:hover { opacity: 0.9; transform: translateY(-1px); }

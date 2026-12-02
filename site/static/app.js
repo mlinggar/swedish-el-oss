@@ -11,8 +11,8 @@
   // ---- palette (must match styles.css) ----
   var C = {
     ink: "#0c1217", muted: "#566172", line: "#e2e7ee",
-    accent: "#ff5a25", band: "rgba(255,90,37,0.16)",
-    spot: "#ff5a25", tax: "#3d6fa6", grid: "#4e8c7a", vat: "#b9c2ce",
+    accent: "#46675d", band: "rgba(70,103,93,0.16)",
+    spot: "#46675d", tax: "#3d6fa6", grid: "#4e8c7a", vat: "#b9c2ce",
     cheap: "#2e8b6f", mid: "#e4a11b", dear: "#c0392b"
   };
 
