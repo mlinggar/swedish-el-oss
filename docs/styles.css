@@ -432,6 +432,7 @@ input[type=range] { flex: 1; accent-color: var(--ink); }
 .se-map .z2 { fill: #918e6a; }
 .se-map .z3 { fill: #c67758; }
 .se-map .z4 { fill: #b83a2d; }
+.se-map .z-band { stroke: #dcc9a9; stroke-width: 2; }
 .se-map .se-outline { fill: none; stroke: #dcc9a9; stroke-width: 3; stroke-linejoin: round; }
 .se-map .se-labels text { font-family: var(--f-display); font-weight: 700; font-size: 25px; fill: var(--ink); text-anchor: middle; }
 .se-map .se-cities circle { fill: var(--ink); }
