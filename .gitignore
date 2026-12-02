@@ -21,3 +21,6 @@ dbt/target/
 # runtime artifacts - notebook cache + launchd logs
 ml/data/
 logs/
+
+# shared dataset exports (emailed, not published)
+exports/
