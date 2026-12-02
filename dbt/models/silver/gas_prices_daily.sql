@@ -1,7 +1,7 @@
 {{ config(materialized='incremental', incremental_strategy='delete+insert',
           unique_key='_key', schema='silver') }}
--- gas_price arrives as TTF in EUR/MWh; keep the gas_price_usd_mmbtu contract by
--- converting EUR/MWh -> EUR/MMBtu (x 0.293071) -> USD/MMBtu (x usd_per_eur).
+-- gas_price arrives as TTF in EUR/MWh and stays as reported here; the single
+-- FX conversion to SEK happens in gold.gas_price_daily_sek.
 with src as (
     select g.*,
            md5(coalesce(obs_date::text, '~') || '|' || coalesce(series, '~')) as _key,
@@ -27,19 +27,9 @@ deduped as (
     ) x where rn = 1
 )
 select
-    d.obs_date                    as gas_date,
-    (nullif(trim(d.gas_price), '')::numeric * 0.293071)
-        * coalesce(usd.rate, eusd.rate) as gas_price_usd_mmbtu,
-    d.series, d.units, d.source_file, d.load_tier,
+    obs_date                    as gas_date,
+    nullif(trim(gas_price), '')::numeric as gas_price_eur_mwh,
+    series, units, source_file, load_tier,
     now() as silver_generated_at,
-    d._key, d._prio, d._fmod
-from deduped d
-left join lateral (
-    select rate from {{ ref('fx_rates_daily') }}
-    where currency = 'USD' and obs_date <= d.obs_date
-    order by obs_date desc limit 1) usd on true
-left join lateral (
-    select rate from (
-        select rate, row_number() over (order by obs_date asc) as rn
-        from {{ ref('fx_rates_daily') }} where currency = 'USD') t
-    where rn = 1) eusd on true
+    _key, _prio, _fmod
+from deduped

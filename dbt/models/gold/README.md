@@ -57,11 +57,10 @@ Joins spot price, weather, forecast, hydro and the consumer tax/fee.
 | column | type | meaning & value |
 |---|---|---|
 | `gas_date`, `date_key`, `effective_month`, `obs_year` | | Date parts. |
-| `gas_price_usd_mmbtu` | numeric | US$/MMBtu (EIA (Gasradar.nl (TTF)), CC BY 4.0). |
-| `sek_per_eur`, `usd_per_eur` | numeric | ECB rates (as-of carried forward). |
-| `usd_sek_rate` | numeric | `sek_per_eur / usd_per_eur` (USD→SEK cross rate). |
-| `gas_price_sek_mmbtu` | numeric | `gas_price_usd_mmbtu × usd_sek_rate`. |
-| `gas_price_sek_kwh` | numeric | **`gas_price_sek_mmbtu / 293.071`** (MMBtu → kWh). |
+| `gas_price_eur_mwh` | numeric | EUR/MWh as reported (EIA (Gasradar.nl (TTF)), CC BY 4.0). |
+| `sek_per_eur` | numeric | ECB rate (as-of carried forward). |
+| `gas_price_sek_mmbtu` | numeric | `gas_price_eur_mwh × 0.293071 × sek_per_eur` (one ECB hop). |
+| `gas_price_sek_kwh` | numeric | **`gas_price_eur_mwh × sek_per_eur / 1000`** (MWh → kWh). |
 
 ### gold.driver_daily  *(long-format drivers, for the "what moves the price" analysis)*
 Un-pivots the drivers so each row is one (date, zone, driver).

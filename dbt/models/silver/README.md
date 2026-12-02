@@ -51,7 +51,7 @@ One row per (table, category, period) with each price measure pivoted to a colum
 `series_key`. Drives all EUR→SEK and USD→SEK conversion.
 
 ### silver.gas_prices_daily  *(EIA (Gasradar.nl (TTF)))*
-`gas_date`, `gas_price_usd_mmbtu` (US$/MMBtu), `series`, `units`. Converted to SEK/kWh in gold.
+`gas_date`, `gas_price_eur_mwh` (EUR/MWh as reported), `series`, `units`. Converted to SEK in gold with a single ECB hop.
 
 ### silver.weather_observations_hourly  *(SMHI observations)*
 `zone`, `station_id`/`station_name`, `parameter_code`/`parameter_name`/`unit`, `ts_utc`/`ts_local`,
