@@ -10,16 +10,16 @@
 
   // ---- palette (must match styles.css) ----
   var C = {
-    ink: "#2b6777", muted: "#56737e", line: "#c8d8e4",
-    accent: "#52ab98", band: "rgba(82,171,152,0.2)",
-    spot: "#52ab98", tax: "#56737e", grid: "#2b6777", vat: "#c8d8e4",
-    cheap: "#3f8b73", mid: "#52ab98", dear: "#2b6777"
+    ink: "#22333b", muted: "#5c6b73", line: "#d5ddd9",
+    accent: "#5e8b7e", band: "rgba(94,139,126,0.2)",
+    spot: "#5e8b7e", tax: "#c7a17a", grid: "#22333b", vat: "#b6c2bd",
+    cheap: "#5e8b7e", mid: "#c7a17a", dear: "#22333b"
   };
 
   function fmt(v, n) { n = n == null ? 2 : n; return v == null ? "·" : Number(v).toLocaleString("en-SE", { minimumFractionDigits: n, maximumFractionDigits: n }); }
   function ramp(t) {
     t = Math.max(0, Math.min(1, t));
-    var stops = [[82, 171, 152], [64, 140, 145], [43, 103, 119]];
+    var stops = [[94, 139, 126], [199, 161, 122], [34, 51, 59]];
     var seg = t < 0.5 ? 0 : 1, lt = t < 0.5 ? t * 2 : (t - 0.5) * 2;
     var a = stops[seg], b = stops[seg + 1];
     return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * lt) + "," + Math.round(a[1] + (b[1] - a[1]) * lt) + "," + Math.round(a[2] + (b[2] - a[2]) * lt) + ")";
