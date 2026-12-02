@@ -16,23 +16,12 @@
     cheap: "#4e6851", mid: "#d4b483", dear: "#b83a2d"
   };
 
-  var PRICE_RAMP = ["#4e6851", "#918e6a", "#d4b483", "#c67758", "#b83a2d"];
-  function priceCss(t) {
-    t = Math.max(0, Math.min(1, t));
-    if (t < 0.33) return PRICE_RAMP[0];
-    if (t > 0.67) return PRICE_RAMP[4];
-    return "linear-gradient(90deg, " + PRICE_RAMP.join(", ") + ")";
-  }
-  function priceBar(t) {
-    t = Math.max(0, Math.min(1, t));
-    if (t < 0.33) return PRICE_RAMP[0];
-    if (t > 0.67) return PRICE_RAMP[4];
-    return new echarts.graphic.LinearGradient(0, 0, 1, 0,
-      PRICE_RAMP.map(function (c, i) { return { offset: i / (PRICE_RAMP.length - 1), color: c }; }));
-  }
+  var PRICE_TIERS = ["#4e6851", "#918e6a", "#d4b483", "#c67758", "#b83a2d"];
+  function tierIdx(t) { t = Math.max(0, Math.min(1, t)); return Math.min(4, Math.floor(t * 5)); }
+  function priceColor(t) { return PRICE_TIERS[tierIdx(t)]; }
+  function tierOf(v, lo, hi) { return priceColor(hi > lo ? (v - lo) / (hi - lo) : 0.5); }
 
   function fmt(v, n) { n = n == null ? 2 : n; return v == null ? "·" : Number(v).toLocaleString("en-SE", { minimumFractionDigits: n, maximumFractionDigits: n }); }
-  function ramp(t) { return priceCss(t); }
 
   var zone = "SE4";
   var dvKey = "wind_now";
@@ -139,6 +128,19 @@
     }
   }
 
+  function scaleOf(vals) {
+    var ok = vals.filter(function (v) { return v != null && isFinite(v); });
+    return ok.length ? [Math.min.apply(null, ok), Math.max.apply(null, ok)] : [0, 1];
+  }
+  function spotScale() {
+    var w = D.now[zone] || {}, h = D.horizon[zone] || {}, p = D.plan[zone] || {};
+    return scaleOf([w.spot, (h.day || {}).spot, (h.week || {}).spot, (h.month || {}).spot, p.offpeak, p.peak]);
+  }
+  function billScale() {
+    var w = D.now[zone] || {}, h = D.horizon[zone] || {};
+    return scaleOf([w.bill, (h.day || {}).bill, (h.week || {}).bill, (h.month || {}).bill]);
+  }
+
   // ---- hero now numbers ----
   function countUp(node, to, n) {
     if (to == null) { node.textContent = "·"; return; }
@@ -151,24 +153,27 @@
     })(t0);
   }
   function renderNow() {
-    var w = D.now[zone] || {};
+    var w = D.now[zone] || {}, s = spotScale(), b = billScale();
     $("#now-zone").textContent = zone;
     $("#hero-zone-label").textContent = zone + " · SEK/kWh";
     countUp($("#now-spot"), w.spot, 2);
     countUp($("#now-bill"), w.bill, 2);
+    $("#now-spot").style.color = w.spot == null ? "" : tierOf(w.spot, s[0], s[1]);
+    $("#now-bill").style.color = w.bill == null ? "" : tierOf(w.bill, b[0], b[1]);
     $("#now-date").textContent = w.date || "·";
   }
 
   // ---- horizon cards ----
   function renderHorizon() {
     var h = D.horizon[zone] || {}, order = [["day", "Next day"], ["week", "Next week"], ["month", "Next month"]];
+    var s = spotScale(), b = billScale();
     $("#horizon-grid").innerHTML = order.map(function (o) {
       var d = h[o[0]] || {};
       return '<article class="hcard" data-reveal>' +
         '<p class="h-when">' + o[1] + (d.start ? " · " + d.start : "") + '</p>' +
-        '<div class="h-row"><span class="h-k">Spot price</span><span><span class="h-v tnum">' + fmt(d.spot) + '</span>' +
+        '<div class="h-row"><span class="h-k">Spot price</span><span><span class="h-v tnum" style="color:' + (d.spot == null ? "inherit" : tierOf(d.spot, s[0], s[1])) + '">' + fmt(d.spot) + '</span>' +
           '<div class="h-range">range ' + fmt(d.spot_p10) + ' - ' + fmt(d.spot_p90) + '</div></span></div>' +
-        '<div class="h-row"><span class="h-k">All-in bill</span><span><span class="h-v tnum">' + fmt(d.bill) + '</span>' +
+        '<div class="h-row"><span class="h-k">All-in bill</span><span><span class="h-v tnum" style="color:' + (d.bill == null ? "inherit" : tierOf(d.bill, b[0], b[1])) + '">' + fmt(d.bill) + '</span>' +
           '<div class="h-range">range ' + fmt(d.bill_p10) + ' - ' + fmt(d.bill_p90) + '</div></span></div>' +
         '</article>';
     }).join("");
@@ -177,14 +182,17 @@
   // ---- bill breakdown ----
   function renderBill() {
     var b = D.bill[zone] || {};
-    var comps = [["spot", "Spot price", "The market part. Moves every day.", priceCss(0.5), priceBar(0.5)],
-                 ["tax", "Energy tax", "Fixed state tax on electricity.", C.tax],
-                 ["grid_fee", "Grid fee", "Paying for the network to your home.", C.grid],
-                 ["vat", "VAT", "25% on top of everything.", C.vat]];
-    $("#bill-list").innerHTML = comps.map(function (c) {
-      return '<li><span class="sw" style="background:' + c[3] + '"></span>' +
+    var comps = [["spot", "Spot price", "The market part. Moves every day."],
+                 ["tax", "Energy tax", "Fixed state tax on electricity."],
+                 ["grid_fee", "Grid fee", "Paying for the network to your home."],
+                 ["vat", "VAT", "25% on top of everything."]];
+    var vals = comps.map(function (c) { return b[c[0]] || 0; });
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    var cols = comps.map(function (c) { return tierOf(b[c[0]] || 0, lo, hi); });
+    $("#bill-list").innerHTML = comps.map(function (c, i) {
+      return '<li><span class="sw" style="background:' + cols[i] + '"></span>' +
         '<span class="nm">' + c[1] + '<span class="desc">' + c[2] + '</span></span>' +
-        '<span class="vv tnum">' + fmt(b[c[0]]) + '</span></li>';
+        '<span class="vv tnum" style="color:' + cols[i] + '">' + fmt(b[c[0]]) + '</span></li>';
     }).join("");
     $("#bill-total").textContent = fmt(b.total) + " SEK/kWh";
 
@@ -194,18 +202,20 @@
       tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: function (v) { return fmt(v, 3); } },
       xAxis: { type: "value", splitLine: { lineStyle: { color: C.line } }, axisLabel: { color: C.muted, fontSize: 11 } },
       yAxis: { type: "category", data: [zone], axisLabel: { color: C.ink, fontSize: 13, fontWeight: 600 }, axisLine: { show: false }, axisTick: { show: false } },
-      series: comps.map(function (c) {
-        return { name: c[1], type: "bar", stack: "bill", barWidth: 46, itemStyle: { color: c[4] || c[3] }, data: [b[c[0]] || 0] };
+      series: comps.map(function (c, i) {
+        return { name: c[1], type: "bar", stack: "bill", barWidth: 46, itemStyle: { color: cols[i] }, data: [b[c[0]] || 0] };
       })
     }, true);
   }
 
   // ---- plan your use ----
   function renderPlan() {
-    var p = D.plan[zone] || {};
+    var p = D.plan[zone] || {}, s = spotScale();
     $("#plan-hour").textContent = p.cheapest_hour != null ? ("0" + p.cheapest_hour).slice(-2) : "·";
     $("#plan-offpeak").textContent = fmt(p.offpeak);
     $("#plan-peak").textContent = fmt(p.peak);
+    $("#plan-offpeak").style.color = p.offpeak == null ? "" : tierOf(p.offpeak, s[0], s[1]);
+    $("#plan-peak").style.color = p.peak == null ? "" : tierOf(p.peak, s[0], s[1]);
     var dow = p.day_of_week || [], names = p.dow_names || [];
     var minI = -1, minV = Infinity;
     dow.forEach(function (v, i) { if (v != null && v < minV) { minV = v; minI = i; } });
@@ -228,7 +238,7 @@
         name: "Avg spot", type: "bar", barWidth: isHour ? "52%" : "56%",
         data: vals.map(function (v) {
           var t = (hi > lo && v != null) ? (v - lo) / (hi - lo) : 0;
-          return { value: v, itemStyle: { color: priceBar(t), borderRadius: [6, 6, 0, 0] } };
+          return { value: v, itemStyle: { color: priceColor(t), borderRadius: [6, 6, 0, 0] } };
         })
       }]
     }, true);
@@ -236,18 +246,33 @@
 
   // ---- zone comparison bars (HTML) ----
   function renderZones() {
-    var vals = D.meta.zones.map(function (z) { return (D.now[z] || {}).spot; });
-    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
-    $("#zone-bars").innerHTML = D.meta.zones.map(function (z, i) {
+    var zones = D.meta.zones;
+    var vals = zones.map(function (z) { return (D.now[z] || {}).spot; });
+    var ok = vals.filter(function (v) { return v != null; });
+    var lo = ok.length ? Math.min.apply(null, ok) : 0, hi = ok.length ? Math.max.apply(null, ok) : 1;
+    $("#zone-bars").innerHTML = zones.map(function (z, i) {
       var v = vals[i], t = hi > lo ? (v - lo) / (hi - lo) : 0.5;
       return '<div class="zone-row"><span class="z">' + z + '</span>' +
-        '<div class="track"><div class="fill" data-w="' + Math.round(18 + (v / hi) * 82) + '" style="background:' + ramp(t) + '"></div></div>' +
-        '<span class="val tnum">' + fmt(v) + '</span></div>';
+        '<div class="track"><div class="fill" data-w="' + Math.round(18 + (v / hi) * 82) + '" style="background:' + priceColor(t) + '"></div></div>' +
+        '<span class="val tnum" style="color:' + priceColor(t) + '">' + fmt(v) + '</span></div>';
     }).join("");
     requestAnimationFrame(function () {
       document.querySelectorAll(".zone-row .fill").forEach(function (f) {
         f.style.transform = "scaleX(" + parseFloat(f.getAttribute("data-w")) / 100 + ")";
       });
+    });
+    paintZones(vals, lo, hi);
+  }
+
+  function paintZones(vals, lo, hi) {
+    (D.meta.zones || []).forEach(function (z, i) {
+      var t = (hi > lo && vals[i] != null) ? (vals[i] - lo) / (hi - lo) : 0.5;
+      var col = priceColor(t), fg = (tierIdx(t) === 0 || tierIdx(t) === 4) ? "#dcc9a9" : "#23211e";
+      document.querySelectorAll(".se-map .z" + (i + 1)).forEach(function (e) { e.style.fill = col; });
+      var lab = document.querySelectorAll(".se-labels text")[i];
+      if (lab) lab.style.fill = fg;
+      var badge = document.querySelector(".zone-badge.z" + (i + 1));
+      if (badge) { badge.style.background = col; badge.style.color = fg; }
     });
   }
 
@@ -410,7 +435,7 @@
         name: "Bill", type: "bar", barWidth: "62%",
         data: hourly.map(function (r) {
           var t = (hi > lo && r.bill != null) ? (r.bill - lo) / (hi - lo) : 0;
-          return { value: r.bill, itemStyle: { color: priceBar(t), borderRadius: [5, 5, 0, 0] } };
+          return { value: r.bill, itemStyle: { color: priceColor(t), borderRadius: [5, 5, 0, 0] } };
         })
       }]
     }, true);

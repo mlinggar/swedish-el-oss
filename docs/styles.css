@@ -428,8 +428,8 @@ input[type=range] { flex: 1; accent-color: var(--ink); }
 .zones-map { display: flex; justify-content: center; }
 .se-map { width: 100%; max-width: 320px; height: auto; }
 .se-map .z1 { fill: #4e6851; }
-.se-map .z2 { fill: url(#zgrad2); }
-.se-map .z3 { fill: url(#zgrad3); }
+.se-map .z2 { fill: #918e6a; }
+.se-map .z3 { fill: #c67758; }
 .se-map .z4 { fill: #b83a2d; }
 .se-map .se-outline { fill: none; stroke: var(--surface); stroke-width: 3; stroke-linejoin: round; }
 .se-map .se-labels text { font-family: var(--f-display); font-weight: 700; font-size: 25px; fill: var(--ink); text-anchor: middle; }
@@ -440,11 +440,11 @@ input[type=range] { flex: 1; accent-color: var(--ink); }
 .se-map .se-north text { font-family: var(--f-display); font-size: 13px; fill: var(--muted); text-anchor: middle; }
 .zones-list { display: flex; flex-direction: column; gap: 14px; }
 .zone-item { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
-.zone-badge { font-family: var(--f-display); font-weight: 700; font-size: 15px; color: #dcc9a9; padding: 9px 12px; border-radius: 9px; flex-shrink: 0; min-width: 54px; text-align: center; }
-.zone-badge.z1 { background: #3d5240; }
-.zone-badge.z2 { background: linear-gradient(90deg, #3d5240, #64502f); }
-.zone-badge.z3 { background: linear-gradient(90deg, #64502f, #8e2b21); }
-.zone-badge.z4 { background: #8e2b21; }
+.zone-badge { font-family: var(--f-display); font-weight: 700; font-size: 15px; color: #23211e; padding: 9px 12px; border-radius: 9px; flex-shrink: 0; min-width: 54px; text-align: center; }
+.zone-badge.z1 { background: #4e6851; color: #dcc9a9; }
+.zone-badge.z2 { background: #918e6a; }
+.zone-badge.z3 { background: #c67758; }
+.zone-badge.z4 { background: #b83a2d; color: #dcc9a9; }
 .zone-name { font-family: var(--f-display); font-weight: 600; font-size: 18px; margin: 3px 0 5px; color: var(--ink); }
 .zone-name span { color: var(--muted); font-weight: 500; font-size: 15px; }
 .zone-desc { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0; }
