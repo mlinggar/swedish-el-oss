@@ -10,16 +10,16 @@
 
   // ---- palette (must match styles.css) ----
   var C = {
-    ink: "#0c1217", muted: "#566172", line: "#e2e7ee",
-    accent: "#ff5a25", band: "rgba(255,90,37,0.16)",
-    spot: "#ff5a25", tax: "#3d6fa6", grid: "#4e8c7a", vat: "#b9c2ce",
-    cheap: "#2e8b6f", mid: "#e4a11b", dear: "#c0392b"
+    ink: "#213843", muted: "#33605f", line: "#e8c2a1",
+    accent: "#da6d58", band: "rgba(218,105,88,0.16)",
+    spot: "#da6d58", tax: "#468d8b", grid: "#74b3a8", vat: "#feaf76",
+    cheap: "#468d8b", mid: "#feaf76", dear: "#da6d58"
   };
 
   function fmt(v, n) { n = n == null ? 2 : n; return v == null ? "·" : Number(v).toLocaleString("en-SE", { minimumFractionDigits: n, maximumFractionDigits: n }); }
   function ramp(t) {
     t = Math.max(0, Math.min(1, t));
-    var stops = [[46, 139, 111], [228, 161, 27], [192, 57, 43]];
+    var stops = [[70, 141, 139], [254, 175, 118], [218, 105, 88]];
     var seg = t < 0.5 ? 0 : 1, lt = t < 0.5 ? t * 2 : (t - 0.5) * 2;
     var a = stops[seg], b = stops[seg + 1];
     return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * lt) + "," + Math.round(a[1] + (b[1] - a[1]) * lt) + "," + Math.round(a[2] + (b[2] - a[2]) * lt) + ")";
@@ -78,7 +78,7 @@
       animation: !reduce, animationDuration: 900, animationEasing: "cubicOut",
       grid: { left: 6, right: 10, top: 14, bottom: 4, containLabel: true },
       tooltip: {
-        trigger: "axis", backgroundColor: "#ffffff", borderColor: C.line, borderWidth: 1,
+        trigger: "axis", backgroundColor: "#fdf3e8", borderColor: C.line, borderWidth: 1,
         textStyle: { color: C.ink, fontSize: 12 }, padding: [8, 12],
         valueFormatter: function (v) { return v == null ? "·" : fmt(v, 3) + " SEK/kWh"; }
       },
@@ -383,7 +383,7 @@
       animation: !reduce, grid: { left: 6, right: 10, top: 12, bottom: 4, containLabel: true },
       tooltip: {
         trigger: "axis", axisPointer: { type: "shadow" },
-        backgroundColor: "#ffffff", borderColor: C.line, borderWidth: 1,
+        backgroundColor: "#fdf3e8", borderColor: C.line, borderWidth: 1,
         textStyle: { color: C.ink, fontSize: 12 }, padding: [8, 12],
         formatter: function (p) {
           var r = hourly[(p[0] || {}).dataIndex] || {};
