@@ -50,8 +50,8 @@ One row per SCB consumer-price observation.
 |---|---|---|
 | `obs_date` | date | Price date. |
 | `gas_price`, `units` | text | Price and unit (US$/MMBtu) as text. |
-| `series`, `series_description`, `area_name`, `product_name`, `process_name` | text | TTF series metadata. |
-| `data_map` | jsonb | The rest of the source row. |
+| `series`, `series_description`, `area_name`, `product_name`, `process_name` | text | EIA (Gasradar.nl (TTF)) series metadata. |
+| `data_map` | jsonb | The rest of the EIA (Gasradar.nl (TTF)) record. |
 
 ### bronze.smhi_forecast_points
 | column | type | meaning |

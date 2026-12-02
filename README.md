@@ -10,7 +10,7 @@ classDef storage fill:#0072C6,stroke:#fff,stroke-width:2px,color:#fff;
 classDef compute fill:#FF3621,stroke:#fff,stroke-width:2px,color:#fff;
 classDef product fill:#107C10,stroke:#fff,stroke-width:2px,color:#fff;
 
-A[External APIs / CSVs<br/>ENTSO-E · SMHI · ECB · Gasradar.nl · SCB] -->|Python REST ingest/ · nightly 20:00| B
+A[External APIs / CSVs<br/>ENTSO-E · SMHI · ECB · EIA (Gasradar.nl (TTF)) · SCB] -->|Python REST ingest/ · nightly 20:00| B
 B[(PostgreSQL 16: raw.*<br/>Verbatim JSON/XML/CSV)]:::storage -->|dbt: parsed, as-received, per-file replace| C
 C[bronze.*]:::compute -->|dbt: typed, cleaned, EUR→SEK, UTC/Local ts| D
 D[silver.*]:::compute -->|dbt: dims, fact_daily, drivers, gas, thermostat| E
@@ -42,7 +42,7 @@ All sources are pulled nightly at 20:00 Europe/Stockholm by launchd (`run_daily.
 | **SMHI Forecast** | `raw_smhi_forecast` | Daily, 20:00 | Python `GET` (JSON) | Weather predictions (temperature, wind, ~10-day) |
 | **SMHI Hydro** | `raw_smhi_hydro` | Daily, 20:00 | Python `GET` (JSON) | Water discharge (m³/s) across SE1–SE4 river basins |
 | **ECB** | `raw_ecb` | Daily, 20:00 | Python `GET` (SDMX-JSON) | EUR→SEK exchange rates |
-| **Gasradar.nl (TTF)** | `raw_eia` | Daily, 20:00 | Python `GET` (CSV) | TTF natural gas day-ahead quotes (EUR/MWh), CC BY 4.0. Stored under the historical `eia` name. |
+| **EIA (Gasradar.nl (TTF))** | `raw_eia` | Daily, 20:00 | Python `GET` (CSV) | TTF natural gas day-ahead quotes (EUR/MWh), CC BY 4.0. |
 | **SCB** | `raw_scb` | Daily (source updates monthly), 20:00 | Python `POST` (JSON) | Consumer contracts & household electricity prices, energy tax, grid fees |
 
 > [!NOTE]

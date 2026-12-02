@@ -19,7 +19,7 @@ One row per API response (the source JSON/XML kept as-is).
 | `payload` | jsonb | The raw API response body, stored verbatim (source of truth for bronze). |
 | `ingested_at` | timestamptz | When the row was written by the ingest. |
 
-Sources: **ECB** FX rates, **TTF gas prices** (Gasradar.nl, stored as `raw_eia`), **ENTSO-E** day-ahead prices / load / generation,
+Sources: **ECB** FX rates, **EIA (Gasradar.nl (TTF))** gas prices (stored as `raw_eia`), **ENTSO-E** day-ahead prices / load / generation,
 **SCB** consumer prices, **SMHI** weather forecast / hydro discharge / weather observations.
 
 ### raw.smhi_metobs_archive_rows

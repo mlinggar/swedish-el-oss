@@ -118,7 +118,7 @@ TREND     wide chart: historical line + forecast continuation (the signature ban
 BILL      stacked bar: what you pay (spot + tax + grid fee + VAT)
 PLAN      cheapest hour · peak vs off-peak · cheapest days  (plan your use)
 ZONES     SE1–SE4 compared, coded on the cheap→dear ramp (map + price)
-FOOTER    sources (ENTSO-E, SCB, ECB, Gasradar.nl, SMHI), method note, generated timestamp
+FOOTER    sources (ENTSO-E, SCB, ECB, EIA (Gasradar.nl (TTF)), SMHI), method note, generated timestamp
 ```
 
 ---
