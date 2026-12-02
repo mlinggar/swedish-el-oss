@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Swedish EL: electricity spot price, bill and forecast</title>
   <meta name="description" content="Track the Swedish electricity spot price and the full bill you pay, with an honest forecast for the next day, week and month. Plan when to use electricity.">
-  <meta name="theme-color" content="#f6dac0">
+  <meta name="theme-color" content="#23211e">
   <meta property="og:title" content="Swedish EL: electricity spot price, bill and forecast">
   <meta property="og:description" content="Spot price, the bill you actually pay, and a forecast for the day, week and month ahead.">
   <meta property="og:type" content="website">
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=96e2f880d7">
+  <link rel="stylesheet" href="styles.css?v=e1e619ffeb">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -416,6 +416,12 @@
             <svg class="se-map" viewBox="0 0 340 680" role="img"
                  aria-label="Map of Sweden showing the four electricity price zones SE1 to SE4 from north to south">
               <defs>
+                <linearGradient id="zgrad2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#4e6851"/><stop offset="1" stop-color="#83513f"/>
+                </linearGradient>
+                <linearGradient id="zgrad3" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#83513f"/><stop offset="1" stop-color="#b83a2d"/>
+                </linearGradient>
                 <clipPath id="sweden-clip">
                   <path d="M259.9 172.6 L239.4 204.1 L242.7 231.7 L209.0 267.9 L168.1 306.8 L152.7 370.3 L167.8 402.1 L188.0 427.1 L168.6 478.0 L146.5 488.5 L138.4 564.2 L126.4 606.5 L100.7 602.1 L88.7 637.9 L64.2 640.0 L57.5 597.4 L39.8 546.2 L23.7 482.4 L33.0 456.4 L50.6 425.5 L57.6 372.4 L44.1 349.6 L42.8 289.7 L56.5 247.4 L77.5 248.1 L84.9 230.2 L77.2 214.8 L110.1 151.4 L131.3 101.4 L145.3 69.3 L165.6 69.4 L171.2 44.3 L211.1 51.5 L214.2 21.9 L227.3 20.0 L255.6 42.1 L288.6 72.8 L289.2 142.3 L296.3 159.8 L259.9 172.6 Z"/>
                 </clipPath>
@@ -502,8 +508,8 @@
     </div>
   </footer>
 
-  <script src="data.js?v=96e2f880d7" defer></script>
+  <script src="data.js?v=e1e619ffeb" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js" defer></script>
-  <script src="app.js?v=96e2f880d7" defer></script>
+  <script src="app.js?v=e1e619ffeb" defer></script>
 </body>
 </html>

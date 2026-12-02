@@ -10,20 +10,28 @@
 
   // ---- palette (must match styles.css) ----
   var C = {
-    ink: "#213843", muted: "#33605f", line: "#e8c2a1",
+    ink: "#dcc9a9", muted: "#a6937a", line: "#4a443b",
     accent: "#da6d58", band: "rgba(218,105,88,0.16)",
-    spot: "#da6d58", tax: "#468d8b", grid: "#74b3a8", vat: "#feaf76",
-    cheap: "#468d8b", mid: "#feaf76", dear: "#da6d58"
+    spot: "#83513f", tax: "#dcc9a9", grid: "#a08b6e", vat: "#6b5d4c",
+    cheap: "#4e6851", mid: "#83513f", dear: "#b83a2d"
   };
 
-  function fmt(v, n) { n = n == null ? 2 : n; return v == null ? "·" : Number(v).toLocaleString("en-SE", { minimumFractionDigits: n, maximumFractionDigits: n }); }
-  function ramp(t) {
+  function priceCss(t) {
     t = Math.max(0, Math.min(1, t));
-    var stops = [[70, 141, 139], [254, 175, 118], [218, 105, 88]];
-    var seg = t < 0.5 ? 0 : 1, lt = t < 0.5 ? t * 2 : (t - 0.5) * 2;
-    var a = stops[seg], b = stops[seg + 1];
-    return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * lt) + "," + Math.round(a[1] + (b[1] - a[1]) * lt) + "," + Math.round(a[2] + (b[2] - a[2]) * lt) + ")";
+    if (t < 0.33) return "#4e6851";
+    if (t > 0.67) return "#b83a2d";
+    return "linear-gradient(90deg, #4e6851, #b83a2d)";
   }
+  function priceBar(t) {
+    t = Math.max(0, Math.min(1, t));
+    if (t < 0.33) return "#4e6851";
+    if (t > 0.67) return "#b83a2d";
+    return new echarts.graphic.LinearGradient(0, 0, 1, 0,
+      [{ offset: 0, color: "#4e6851" }, { offset: 1, color: "#b83a2d" }]);
+  }
+
+  function fmt(v, n) { n = n == null ? 2 : n; return v == null ? "·" : Number(v).toLocaleString("en-SE", { minimumFractionDigits: n, maximumFractionDigits: n }); }
+  function ramp(t) { return priceCss(t); }
 
   var zone = "SE4";
   var dvKey = "wind_now";
@@ -78,7 +86,7 @@
       animation: !reduce, animationDuration: 900, animationEasing: "cubicOut",
       grid: { left: 6, right: 10, top: 14, bottom: 4, containLabel: true },
       tooltip: {
-        trigger: "axis", backgroundColor: "#fdf3e8", borderColor: C.line, borderWidth: 1,
+        trigger: "axis", backgroundColor: "#2e2a26", borderColor: C.line, borderWidth: 1,
         textStyle: { color: C.ink, fontSize: 12 }, padding: [8, 12],
         valueFormatter: function (v) { return v == null ? "·" : fmt(v, 3) + " SEK/kWh"; }
       },
@@ -168,7 +176,10 @@
   // ---- bill breakdown ----
   function renderBill() {
     var b = D.bill[zone] || {};
-    var comps = [["spot", "Spot price", "The market part. Moves every day.", C.spot],
+    var comps = [["spot", "Spot price", "The market part. Moves every day.",
+                  "linear-gradient(90deg, #4e6851, #b83a2d)",
+                  new echarts.graphic.LinearGradient(0, 0, 1, 0,
+                    [{ offset: 0, color: "#4e6851" }, { offset: 1, color: "#b83a2d" }])],
                  ["tax", "Energy tax", "Fixed state tax on electricity.", C.tax],
                  ["grid_fee", "Grid fee", "Paying for the network to your home.", C.grid],
                  ["vat", "VAT", "25% on top of everything.", C.vat]];
@@ -186,7 +197,7 @@
       xAxis: { type: "value", splitLine: { lineStyle: { color: C.line } }, axisLabel: { color: C.muted, fontSize: 11 } },
       yAxis: { type: "category", data: [zone], axisLabel: { color: C.ink, fontSize: 13, fontWeight: 600 }, axisLine: { show: false }, axisTick: { show: false } },
       series: comps.map(function (c) {
-        return { name: c[1], type: "bar", stack: "bill", barWidth: 46, itemStyle: { color: c[3] }, data: [b[c[0]] || 0] };
+        return { name: c[1], type: "bar", stack: "bill", barWidth: 46, itemStyle: { color: c[4] || c[3] }, data: [b[c[0]] || 0] };
       })
     }, true);
   }
@@ -219,7 +230,7 @@
         name: "Avg spot", type: "bar", barWidth: isHour ? "52%" : "56%",
         data: vals.map(function (v) {
           var t = (hi > lo && v != null) ? (v - lo) / (hi - lo) : 0;
-          return { value: v, itemStyle: { color: ramp(t), borderRadius: [6, 6, 0, 0] } };
+          return { value: v, itemStyle: { color: priceBar(t), borderRadius: [6, 6, 0, 0] } };
         })
       }]
     }, true);
@@ -383,7 +394,7 @@
       animation: !reduce, grid: { left: 6, right: 10, top: 12, bottom: 4, containLabel: true },
       tooltip: {
         trigger: "axis", axisPointer: { type: "shadow" },
-        backgroundColor: "#fdf3e8", borderColor: C.line, borderWidth: 1,
+        backgroundColor: "#2e2a26", borderColor: C.line, borderWidth: 1,
         textStyle: { color: C.ink, fontSize: 12 }, padding: [8, 12],
         formatter: function (p) {
           var r = hourly[(p[0] || {}).dataIndex] || {};
@@ -401,7 +412,7 @@
         name: "Bill", type: "bar", barWidth: "62%",
         data: hourly.map(function (r) {
           var t = (hi > lo && r.bill != null) ? (r.bill - lo) / (hi - lo) : 0;
-          return { value: r.bill, itemStyle: { color: ramp(t), borderRadius: [5, 5, 0, 0] } };
+          return { value: r.bill, itemStyle: { color: priceBar(t), borderRadius: [5, 5, 0, 0] } };
         })
       }]
     }, true);
