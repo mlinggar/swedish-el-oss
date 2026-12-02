@@ -191,7 +191,7 @@ h3 { font-size: clamp(19px, 2vw, 24px); line-height: 1.15; font-weight: 600; }
   padding: 26px; position: relative; overflow: hidden;
 }
 .hcard::before {
-  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--accent);
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: #dcc9a9;
 }
 .hcard .h-when {
   font-family: var(--f-display); font-size: 13px; letter-spacing: 0.08em;
