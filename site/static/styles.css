@@ -7,13 +7,13 @@
   --ink: #0c1217;
   --muted: #566172;
   --line: #e2e7ee;
-  --accent: #46675d;
+  --accent: #ff5a25;
   --accent-deep: #46675d;
-  --accent-text: #2f4a43;
-  --accent-soft: rgba(70, 103, 93, 0.16);
+  --accent-text: #b03a0e;
+  --accent-soft: rgba(255, 90, 37, 0.16);
 
   /* data palette (consistent everywhere) */
-  --c-spot: #46675d;
+  --c-spot: #ff5a25;
   --c-tax: #3d6fa6;
   --c-grid: #4e8c7a;
   --c-vat: #b9c2ce;
