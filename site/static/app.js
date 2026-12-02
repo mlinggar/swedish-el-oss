@@ -10,9 +10,9 @@
 
   // ---- palette (must match styles.css) ----
   var C = {
-    ink: "#dcc9a9", muted: "#a6937a", line: "#4a443b",
+    ink: "#23211e", muted: "#7a7168", line: "#e6ddd2",
     accent: "#da6d58", band: "rgba(218,105,88,0.16)",
-    spot: "#83513f", tax: "#dcc9a9", grid: "#a08b6e", vat: "#6b5d4c",
+    spot: "#83513f", tax: "#b59a72", grid: "#a08b6e", vat: "#6b5d4c",
     cheap: "#4e6851", mid: "#83513f", dear: "#b83a2d"
   };
 
@@ -86,7 +86,7 @@
       animation: !reduce, animationDuration: 900, animationEasing: "cubicOut",
       grid: { left: 6, right: 10, top: 14, bottom: 4, containLabel: true },
       tooltip: {
-        trigger: "axis", backgroundColor: "#2e2a26", borderColor: C.line, borderWidth: 1,
+        trigger: "axis", backgroundColor: "#ffffff", borderColor: C.line, borderWidth: 1,
         textStyle: { color: C.ink, fontSize: 12 }, padding: [8, 12],
         valueFormatter: function (v) { return v == null ? "·" : fmt(v, 3) + " SEK/kWh"; }
       },
@@ -394,7 +394,7 @@
       animation: !reduce, grid: { left: 6, right: 10, top: 12, bottom: 4, containLabel: true },
       tooltip: {
         trigger: "axis", axisPointer: { type: "shadow" },
-        backgroundColor: "#2e2a26", borderColor: C.line, borderWidth: 1,
+        backgroundColor: "#ffffff", borderColor: C.line, borderWidth: 1,
         textStyle: { color: C.ink, fontSize: 12 }, padding: [8, 12],
         formatter: function (p) {
           var r = hourly[(p[0] || {}).dataIndex] || {};
