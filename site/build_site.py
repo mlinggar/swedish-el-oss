@@ -172,7 +172,7 @@ def gather():
 
     # ---- drivers: weather / hydro / gas + correlation to spot price ----
     DRV = {
-        "Temp Avg °C": ("temp_now", "Temperature", "weather", "deg C"),
+        "Temp Avg °C": ("temp_now", "Temperature", "weather", "°C"),
         "Wind Avg m/s": ("wind_now", "Wind", "weather", "m/s"),
         "Precipitation mm": ("precip_now", "Precipitation", "weather", "mm"),
         "Discharge m3/s": ("discharge_now", "Hydro discharge", "hydro", "m3/s"),
