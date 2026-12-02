@@ -10,24 +10,25 @@
 
   // ---- palette (must match styles.css) ----
   var C = {
-    ink: "#23211e", muted: "#7a7168", line: "#e6ddd2",
+    ink: "#23211e", muted: "#23211e", line: "#e6ddd2",
     accent: "#da6d58", band: "rgba(218,105,88,0.16)",
-    spot: "#83513f", tax: "#b59a72", grid: "#a08b6e", vat: "#6b5d4c",
-    cheap: "#4e6851", mid: "#83513f", dear: "#b83a2d"
+    spot: "#c67758", tax: "#b59a72", grid: "#a08b6e", vat: "#6b5d4c",
+    cheap: "#4e6851", mid: "#d4b483", dear: "#b83a2d"
   };
 
+  var PRICE_RAMP = ["#4e6851", "#918e6a", "#d4b483", "#c67758", "#b83a2d"];
   function priceCss(t) {
     t = Math.max(0, Math.min(1, t));
-    if (t < 0.33) return "#4e6851";
-    if (t > 0.67) return "#b83a2d";
-    return "linear-gradient(90deg, #4e6851, #b83a2d)";
+    if (t < 0.33) return PRICE_RAMP[0];
+    if (t > 0.67) return PRICE_RAMP[4];
+    return "linear-gradient(90deg, " + PRICE_RAMP.join(", ") + ")";
   }
   function priceBar(t) {
     t = Math.max(0, Math.min(1, t));
-    if (t < 0.33) return "#4e6851";
-    if (t > 0.67) return "#b83a2d";
+    if (t < 0.33) return PRICE_RAMP[0];
+    if (t > 0.67) return PRICE_RAMP[4];
     return new echarts.graphic.LinearGradient(0, 0, 1, 0,
-      [{ offset: 0, color: "#4e6851" }, { offset: 1, color: "#b83a2d" }]);
+      PRICE_RAMP.map(function (c, i) { return { offset: i / (PRICE_RAMP.length - 1), color: c }; }));
   }
 
   function fmt(v, n) { n = n == null ? 2 : n; return v == null ? "·" : Number(v).toLocaleString("en-SE", { minimumFractionDigits: n, maximumFractionDigits: n }); }
@@ -176,10 +177,7 @@
   // ---- bill breakdown ----
   function renderBill() {
     var b = D.bill[zone] || {};
-    var comps = [["spot", "Spot price", "The market part. Moves every day.",
-                  "linear-gradient(90deg, #4e6851, #b83a2d)",
-                  new echarts.graphic.LinearGradient(0, 0, 1, 0,
-                    [{ offset: 0, color: "#4e6851" }, { offset: 1, color: "#b83a2d" }])],
+    var comps = [["spot", "Spot price", "The market part. Moves every day.", priceCss(0.5), priceBar(0.5)],
                  ["tax", "Energy tax", "Fixed state tax on electricity.", C.tax],
                  ["grid_fee", "Grid fee", "Paying for the network to your home.", C.grid],
                  ["vat", "VAT", "25% on top of everything.", C.vat]];
