@@ -57,7 +57,7 @@ Joins spot price, weather, forecast, hydro and the consumer tax/fee.
 | column | type | meaning & value |
 |---|---|---|
 | `gas_date`, `date_key`, `effective_month`, `obs_year` | | Date parts. |
-| `gas_price_usd_mmbtu` | numeric | US$/MMBtu (EIA). |
+| `gas_price_usd_mmbtu` | numeric | US$/MMBtu (TTF via Gasradar.nl, CC BY 4.0). |
 | `sek_per_eur`, `usd_per_eur` | numeric | ECB rates (as-of carried forward). |
 | `usd_sek_rate` | numeric | `sek_per_eur / usd_per_eur` (USD→SEK cross rate). |
 | `gas_price_sek_mmbtu` | numeric | `gas_price_usd_mmbtu × usd_sek_rate`. |

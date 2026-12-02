@@ -52,7 +52,7 @@ def gather():
         "zones": ["SE1", "SE2", "SE3", "SE4"],
         "unit": "SEK/kWh",
         "sources": ["ENTSO-E (Nord Pool spot)", "SCB (consumer prices)",
-                    "ECB (EUR/SEK)", "EIA (gas)", "SMHI (weather + hydro)"],
+                    "ECB (EUR/SEK)", "Gasradar.nl (TTF gas)", "SMHI (weather + hydro)"],
         "disclaimer": "Forecasts are model estimates (p50 with a p10-p90 range), not a promise.",
     }
     zones = out["meta"]["zones"]

@@ -1,45 +1,34 @@
-"""EIA Henry Hub natural gas spot price (USD/MMBtu)."""
-import os
+"""European gas reference price: TTF day-ahead quotes via Gasradar.nl (CC BY 4.0).
+
+Keeps the historical 'eia' name (raw_eia table and file keys) for the rest of the
+pipeline; only the feed behind it changed from Henry Hub to TTF.
+"""
 import sys
-from datetime import date, timedelta
+from datetime import date
 
 from ingest.common import get_conn, load_env, run_requests
 
-BASE = "https://api.eia.gov/v2/natural-gas/pri/fut/data/"
-HISTORY_START = date(2022, 1, 1)
+CSV_URL = "https://gasradar.nl/data/gasprijs-per-dag.csv"
 
 
-def _url(key, start, end):
-    return (f"{BASE}?api_key={key}&frequency=daily&data[0]=value"
-            f"&start={start.isoformat()}&end={end.isoformat()}")
-
-
-def daily_requests(key):
+def daily_requests():
     today = date.today()
-    return [{"url": _url(key, today - timedelta(days=7), today),
+    return [{"url": CSV_URL,
              "input_file_name": f"eia_daily/GAS/eia_gas_{today.strftime('%Y%m%d')}.json"}]
 
 
-def historical_requests(key):
-    out, year = [], HISTORY_START.year
+def historical_requests():
     today = date.today()
-    while year <= today.year:
-        end = min(date(year, 12, 31), today)
-        out.append({"url": _url(key, date(year, 1, 1), end),
-                    "input_file_name": f"eia_historical/GAS/eia_gas_history_{year}.json"})
-        year += 1
-    return out
+    return [{"url": CSV_URL,
+             "input_file_name": f"eia_historical/GAS/eia_gas_history_{today.year}.json"}]
 
 
 def run(historical=False):
     load_env()
-    key = os.environ.get("EIA_API_KEY")
-    if not key:
-        raise SystemExit("EIA_API_KEY missing from .env")
     conn = get_conn()
     try:
         tier = "historical" if historical else "daily"
-        reqs = historical_requests(key) if historical else daily_requests(key)
+        reqs = historical_requests() if historical else daily_requests()
         print(f"[eia] storing {len(reqs)} payload(s)")
         print(f"[eia] stored {run_requests(conn, 'raw_eia', reqs, tier)}")
     finally:
