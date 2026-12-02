@@ -189,6 +189,7 @@
     var vals = comps.map(function (c) { return b[c[0]] || 0; });
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     var cols = comps.map(function (c) { return tierOf(b[c[0]] || 0, lo, hi); });
+    cols[3] = "#c67758";
     $("#bill-list").innerHTML = comps.map(function (c, i) {
       return '<li><span class="sw" style="background:' + cols[i] + '"></span>' +
         '<span class="nm">' + c[1] + '<span class="desc">' + c[2] + '</span></span>' +
