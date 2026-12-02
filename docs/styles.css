@@ -37,6 +37,7 @@
   --muted: #23211e;
   --line: #e6ddd2;
   --surface: #ffffff;
+  color: var(--ink);
 }
 
 * { box-sizing: border-box; }
